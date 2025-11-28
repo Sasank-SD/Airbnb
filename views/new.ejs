@@ -1,0 +1,64 @@
+<% layout("/layouts/boilerplate") %>
+<body>
+    <h3>Create a New Listing</h3>
+    <br/>
+    <form action="/listing" method="POST" novalidate class="needs-validation" enctype="multipart/form-data">
+        <div>
+            <lable for="title" class="form-label">Title</lable>
+            <input type="text" name="Listing[title]" placeholder="Enter title" class="form-control" required>
+            <div class="valid-feedback">Title Looks Good!</div>
+        </div>
+
+        <div>
+            <lable for="description" class="form-label">Description</lable>
+            <textarea type="text" name="Listing[description]" placeholder="Enter description" class="form-control"></textarea>
+        </div>
+        
+        <div>
+        
+            <lable for="image" class="form-label">Upload Image</lable>
+            <input name="Listing[image]" type="file" placeholder="Upload image " class="form-control" required>
+            
+        </div>
+        <div>
+            <lable for="price" class="form-label">Price</lable>
+            <input  name="Listing[price]" placeholder="Enter price" class="form-control" required>
+            <div class="invalid-feedback">Please enter a valid price</div>
+        </div>
+        <div>
+            
+            <lable for="country" class="form-label">Country</lable>
+            <input type="text" name="Listing[country]" placeholder="Enter country" class="form-control" required>
+            <div class="invalid-feedback">Country should be valid</div>
+        </div>
+        <div>
+            
+            <lable for="location" class="form-label">Location</lable>
+            <input name="Listing[location]" placeholder="Enter location" class="form-control" required>
+            <div class="invalid-feedback">Location shoud be valid</div>
+        </div>
+        <br/>
+        <button class="btn btn-dark btn-red">Add</button>
+    </form>
+    <!-- <script>
+        (() => {
+            'use strict'
+          
+            // Fetch all the forms we want to apply custom Bootstrap validation styles to
+            const forms = document.querySelectorAll('.needs-validation')
+          
+            // Loop over them and prevent submission
+            Array.from(forms).forEach(form => {
+              form.addEventListener('submit', event => {
+                if (!form.checkValidity()) {
+                  event.preventDefault()
+                  event.stopPropagation()
+                }
+          
+                form.classList.add('was-validated')
+              }, false)
+            })
+          })()
+        </script> -->
+</body>
+

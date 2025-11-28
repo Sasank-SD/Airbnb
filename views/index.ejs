@@ -1,0 +1,22 @@
+<% layout("/layouts/boilerplate") %>
+<body>
+    <h2>All listings</h2>
+    <!-- <form action="/listing/new" method="GET">
+        <button>Create New Listing</button>
+    </form> -->
+    <div class="row row-cols-lg-3 row-cols-md-3 row-cols-sm-3">
+        <% for(let x of allListing){ %>
+            <a href="/listing/<%=x._id%>" class="listing-link">
+            <div class="card listingcard">
+                <img src="<%=x.image.url%>" class="card-img-top" style="height: 20rem" alt="...">
+                <!-- <div class="card-img-overlay">hii</div> -->
+                <div class="card-body">
+                  <p class="card-text"><b><%= x.title %></b>  <br>
+                    <b>Price: </b><%= x.price %>/night
+                </p>
+                </div>
+              </div>
+            </a>
+              <% } %> 
+    </div>
+</body>
